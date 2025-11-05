@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ยินดีต้อนรับสู่ MhaMee</title>
+
+    <!-- Load Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Font (Kanit) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome (สำหรับไอคอน) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        /* กำหนดให้ใช้ฟอนต์ Kanit ทั่วทั้งหน้า */
+        body {
+            font-family: 'Kanit', sans-serif;
+            background-color: #FFFDF8;
+            /* สีพื้นหลังอ่อนๆ ของ MhaMee */
+        }
+
+        /* Custom scrollbar for better look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #F79F79;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f0f0f0;
+        }
+
+        /* Style for the link title hover effect, using a darker shade of primary color */
+        .link-title:hover {
+            text-decoration: underline;
+            color: #E88E6D;
+            /* Darker primary color for a warm hover effect */
+        }
+    </style>
+
+    <script>
+        // กำหนด Custom Theme ให้กับ Tailwind เพื่อให้เข้ากับแอป MhaMee
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'mhamee-primary': '#F79F79',     /* สีส้มอบอุ่น (หลัก) */
+                        'mhamee-secondary': '#A9D18E',   /* สีเขียวอ่อน */
+                        'mhamee-text': '#5D4037',        /* สีน้ำตาลเข้ม */
+                        'mhamee-bg': '#FFFDF8',          /* สีพื้นหลัง */
+                        'mhamee-link': '#1a0dab',        /* (ถูกยกเลิกการใช้ในส่วนแสดงผล) */
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+
+<body>
+
+    <!-- Main Container: Full height, centered, using mhamee-bg color -->
+    <div class="min-h-screen p-0 flex flex-col items-center justify-center bg-mhamee-bg">
+
+        <!-- Desktop Layout Wrapper: Changes to 2-column grid on large screens -->
+        <div
+            class="w-full max-w-7xl lg:min-h-[80vh] lg:grid lg:grid-cols-2 lg:shadow-2xl lg:rounded-3xl lg:overflow-hidden lg:my-8 bg-white">
+
+            <!-- Left Panel: Visual/Brand Side (Hidden on mobile, visible on lg+) -->
+            <div class="hidden lg:flex flex-col items-center justify-center p-12 bg-mhamee-primary text-white">
+                <div class="text-7xl font-extrabold mb-4">MhaMee</div>
+                <div class="text-9xl mb-8 opacity-90"><i class="fas fa-paw"></i></div>
+                <p class="text-xl font-light text-center">
+                    ผู้ช่วยที่อบอุ่นและไว้ใจได้ <br>ดูแลน้องหมาของคุณในทุกๆ ด้าน
+                </p>
+                <div class="mt-8 p-4 border border-white border-dashed rounded-xl font-semibold">
+                    <i class="fas fa-heart mr-2"></i> สุขภาพ | ฝึกฝน | ความสุข <i class="fas fa-book-open ml-2"></i>
+                </div>
+            </div>
+
+            <!-- Right Panel: Content Side (Mobile-friendly width is applied here) -->
+            <div class="w-full mx-auto p-6 lg:p-10 flex flex-col justify-between">
+
+                <!-- Header: Centered on all screens -->
+                <header class="w-full mb-8 pt-4 lg:pt-0 text-center border-b pb-4 border-gray-100">
+                    <h1 class="text-xl font-medium text-gray-500 mb-1">
+                        <i class="fas fa-paw mr-2 text-mhamee-primary"></i> MhaMee.app
+                    </h1>
+                    <!-- Main Title: Use primary color and bolder text -->
+                    <h2 class="text-4xl font-extrabold text-mhamee-primary mb-2 link-title cursor-pointer">
+                        MhaMee: ผู้ช่วยดูแลน้องหมา
+                    </h2>
+                    <p class="text-base text-gray-700 font-light">
+                        รวมทุกด้านของการดูแลสุนัขไว้ในแอปเดียว ใช้งานง่าย น่ารัก อบอุ่น
+                    </p>
+                </header>
+
+                <!-- Content Area: The Concept & Features (Cuter Snippet Cards) -->
+                <main class="w-full text-left overflow-y-auto flex-grow lg:space-y-6">
+
+                    <!-- Snippet Card 1: Concept (Primary Color Accent) -->
+                    <section
+                        class="mb-6 p-4 bg-white rounded-2xl border-2 border-mhamee-primary/50 shadow-lg transition hover:shadow-xl cursor-default">
+                        <div class="text-xs text-gray-500 mb-1">Concept | MhaMee.app</div>
+                        <h3 class="text-lg font-semibold text-mhamee-primary mb-2 link-title cursor-pointer">
+                            ความหมายของชื่อและความอบอุ่น (The Mother Figure)
+                        </h3>
+                        <p class="text-gray-700 text-sm leading-relaxed">
+                            MhaMee ถูกสร้างขึ้นเพื่อเป็นเหมือนเพื่อนรักและผู้ช่วยคนสำคัญ ที่จะคอยดูแลน้องหมาของคุณในทุกๆ
+                            ด้าน
+                            สะท้อนภาพของผู้ช่วยคนสำคัญ ที่คอยดูแลน้องหมาทั้งสุขภาพ อารมณ์ และความสุข เหมือนมี **"แม่"**
+                            อีกคนอยู่ข้าง ๆ เสมอ
+                        </p>
+                    </section>
+
+                    <!-- Snippet Card 2: Key Features (Secondary Color Accent) -->
+                    <section
+                        class="mb-8 p-4 bg-white rounded-2xl border-2 border-mhamee-secondary/50 shadow-lg transition hover:shadow-xl cursor-default">
+                        <div class="text-xs text-gray-500 mb-1">Tools & Functions | MhaMee.app</div>
+                        <h3 class="text-lg font-semibold text-mhamee-primary mb-3 link-title cursor-pointer">
+                            ฟีเจอร์หลัก (Key Features) และระบบอัจฉริยะ
+                        </h3>
+                        <ul class="space-y-2 text-sm text-gray-700">
+                            <li class="flex items-start">
+                                <i class="fas fa-syringe text-mhamee-primary mt-1 mr-3 flex-shrink-0"></i>
+                                <div class="w-full">
+                                    <strong class="font-semibold">ตารางวัคซีน</strong>:
+                                    ติดตามกำหนดฉีดวัคซีนและนัดหมายสำคัญได้อย่างแม่นยำ
+                                    <small class="text-gray-500 block italic">Source: Health & Care</small>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-robot text-mhamee-secondary mt-1 mr-3 flex-shrink-0"></i>
+                                <div class="w-full">
+                                    <strong class="font-semibold">ระบบจำลองอาการ</strong>:
+                                    ประเมินอาการผิดปกติเบื้องต้นและรับคำแนะนำที่ควรทำก่อนพบหมอ
+                                    <small class="text-gray-500 block italic">Source: AI Diagnosis</small>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-stethoscope text-mhamee-primary mt-1 mr-3 flex-shrink-0"></i>
+                                <div class="w-full">
+                                    <strong class="font-semibold">ปรึกษาสัตวแพทย์ออนไลน์</strong>:
+                                    เชื่อมต่อและปรึกษาคุณหมอโดยตรงได้ทันที
+                                    <small class="text-gray-500 block italic">Source: Vet Support</small>
+                                </div>
+                            </li>
+                        </ul>
+                    </section>
+                </main>
+
+                <!-- Action Button: Start (Still prominent but styled cleanly) -->
+                <footer class="w-full mt-auto pt-4 border-t border-gray-100">
+                    <button id="start-button"
+                        class="w-full py-3 bg-mhamee-primary text-white text-xl font-bold rounded-xl shadow-lg hover:bg-mhamee-primary/90 transition duration-300 transform hover:scale-[1.01] active:scale-[0.99] focus:ring-4 focus:ring-mhamee-primary/50">
+                        <a href="custon.html">เข้าสู่หน้าจัดการน้องหมา</a>
+                    </button>
+                </footer>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const startButton = document.getElementById('start-button');
+
+            // เมื่อกดปุ่ม "เริ่มใช้งาน MhaMee" ให้นำทางไปยังหน้าหลักของแอป
+            startButton.addEventListener('click', function () {
+                // เปลี่ยนหน้าไปยังหน้า Home (Dashboard หลัก)
+                window.location.href = 'home.html';
+            });
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เพิ่มข้อมูลน้องหมาตัวใหม่ | MhaMee</title>
+
+    <!-- Load Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Font (Kanit) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome (สำหรับไอคอน) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        /* กำหนดให้ใช้ฟอนต์ Kanit ทั่วทั้งหน้า */
+        body {
+            font-family: 'Kanit', sans-serif;
+            background-color: #FFFDF8;
+            /* สีพื้นหลังอ่อนๆ ของ MhaMee */
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #F79F79;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f0f0f0;
+        }
+
+        /* Style for required asterisk */
+        .required::after {
+            content: " *";
+            color: #F06292;
+            /* สีชมพูสำหรับเน้น */
+        }
+    </style>
+
+    <script>
+        // กำหนด Custom Theme ให้กับ Tailwind เพื่อให้เข้ากับแอป MhaMee
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'mhamee-primary': '#F79F79',     /* สีส้มอบอุ่น (หลัก) */
+                        'mhamee-secondary': '#A9D18E',   /* สีเขียวอ่อน */
+                        'mhamee-text': '#5D4037',        /* สีน้ำตาลเข้ม */
+                        'mhamee-bg': '#FFFDF8',          /* สีพื้นหลัง */
+                        'mhamee-accent': '#F06292',      /* สีชมพูสำหรับเน้น (Cuteness) */
+                    },
+                }
+            }
+        }
+
+        /**
+         * Function to handle form submission (Save Pet Data)
+         */
+        function handleSavePet(event) {
+            event.preventDefault(); // Prevent default form submission
+
+            const form = document.getElementById('add-pet-form');
+            const formData = new FormData(form);
+            const petData = {};
+
+            // Collect all form data into an object
+            for (let [key, value] of formData.entries()) {
+                petData[key] = value.trim();
+            }
+
+            // Simple validation check (Name and Breed are required)
+            if (!petData.petName || !petData.breed) {
+                showCustomMessage("กรุณากรอกชื่อและสายพันธุ์น้องหมา", "error");
+                return;
+            }
+
+            console.log("Pet Data Collected:", petData);
+
+            // Here you would typically send petData to a backend/Firestore
+            // For now, we will just show a success message.
+            showCustomMessage(`เพิ่มข้อมูล "น้อง${petData.petName}" เรียบร้อยแล้ว!`, "success");
+
+            // Optional: Reset form after successful submission
+            form.reset();
+        }
+
+        /**
+         * Custom Message Box Function (instead of alert)
+         */
+        function showCustomMessage(message, type = 'info') {
+            let msgBox = document.getElementById('custom-message-box');
+            if (!msgBox) {
+                msgBox = document.createElement('div');
+                msgBox.id = 'custom-message-box';
+                msgBox.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 transition-opacity duration-300';
+                document.body.appendChild(msgBox);
+            }
+
+            let primaryColor = type === 'success' ? '#A9D18E' : (type === 'error' ? '#F06292' : '#F79F79');
+            let iconClass = type === 'success' ? 'fas fa-check-circle' : (type === 'error' ? 'fas fa-exclamation-triangle' : 'fas fa-paw');
+
+            msgBox.innerHTML = `
+                <div class="bg-white p-6 rounded-2xl shadow-2xl max-w-sm w-full transform transition-transform duration-300 scale-100 border-2" style="border-color: ${primaryColor};">
+                    <h4 class="text-xl font-bold text-mhamee-text mb-4" style="color: ${primaryColor};"><i class="${iconClass} mr-2"></i> MhaMee แจ้ง!</h4>
+                    <p class="text-mhamee-text mb-6">${message}</p>
+                    <button id="close-msg-btn" class="w-full py-2 text-white font-semibold rounded-lg hover:opacity-90 transition duration-150" style="background-color: ${primaryColor};">ตกลง</button>
+                </div>
+            `;
+
+            msgBox.classList.remove('opacity-0', 'hidden');
+            msgBox.classList.add('opacity-100');
+
+            document.getElementById('close-msg-btn').addEventListener('click', () => {
+                msgBox.classList.remove('opacity-100');
+                msgBox.classList.add('opacity-0');
+                setTimeout(() => {
+                    // This is a simple navigation for demonstration.
+                    if (type === 'success') {
+                        // Simulate redirect to dashboard or pet list
+                        console.log("Simulating navigation back after success.");
+                    }
+                }, 300);
+            });
+        }
+
+
+        // Initialize event listeners after DOM is loaded
+        document.addEventListener('DOMContentLoaded', function () {
+            document.getElementById('add-pet-form').addEventListener('submit', handleSavePet);
+        });
+
+    </script>
+</head>
+
+<body>
+
+    <!-- Main Container: Centered Layout -->
+    <div class="min-h-screen p-4 flex flex-col items-center bg-mhamee-bg">
+
+        <!-- Max Width Container -->
+        <div
+            class="w-full max-w-2xl lg:mt-8 bg-white p-6 md:p-8 rounded-3xl shadow-2xl border-4 border-mhamee-primary/50">
+
+            <!-- Header -->
+            <header class="mb-6 border-b pb-4 border-mhamee-primary/30">
+                <a href="#" onclick="console.log('Back button pressed'); return false;"
+                    class="text-mhamee-text hover:text-mhamee-primary transition mb-4 block">
+                    <a href="index.html">กลับสู่หน้าหลัก</a>
+                </a>
+                <h1 class="text-3xl font-extrabold text-mhamee-primary flex items-center">
+                    <i class="fas fa-plus-circle mr-3 text-mhamee-accent"></i> เพิ่มสมาชิกน้องหมา
+                </h1>
+                <p class="text-mhamee-text mt-1 text-sm">
+                    กรุณากรอกข้อมูลน้องหมาให้ครบถ้วน เพื่อการดูแลที่เหมาะสมที่สุด
+                </p>
+            </header>
+
+            <!-- Pet Form -->
+            <form id="add-pet-form">
+                <!-- Section 1: Basic Information -->
+
+                <div class="mb-8 p-4 bg-mhamee-secondary/10 rounded-xl">
+                    <h2 class="text-xl font-bold text-mhamee-secondary mb-3 border-b-2 border-mhamee-secondary/50 pb-2">
+                        <a href="index.html">กลับสู่หน้าหลัก</a>
+                    </h2>
+
+                    <!-- Pet Name -->
+                    <div class="mb-4">
+                        <label for="petName" class="block text-mhamee-text font-medium mb-1 required">ชื่อเล่น</label>
+                        <input type="text" id="petName" name="petName" placeholder="เช่น มีมี่, ทองแดง" required
+                            class="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-mhamee-primary focus:ring-1 focus:ring-mhamee-primary transition duration-150">
+                    </div>
+
+                    <!-- Breed and Sex -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label for="breed"
+                                class="block text-mhamee-text font-medium mb-1 required">สายพันธุ์</label>
+                            <input type="text" id="breed" name="breed" placeholder="เช่น ปอมเมอเรเนียน, พันธุ์ทาง"
+                                required
+                                class="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-mhamee-primary focus:ring-1 focus:ring-mhamee-primary transition duration-150">
+                        </div>
+                        <div>
+                            <label for="sex" class="block text-mhamee-text font-medium mb-1">เพศ</label>
+                            <select id="sex" name="sex"
+                                class="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-mhamee-primary focus:ring-1 focus:ring-mhamee-primary transition duration-150 bg-white">
+                                <option value="">--- เลือกเพศ ---</option>
+                                <option value="male">ผู้</option>
+                                <option value="female">เมีย</option>
+                                <option value="unknown">ไม่ระบุ</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Age (Birthdate is better) -->
+                    <div class="mb-4">
+                        <label for="birthdate" class="block text-mhamee-text font-medium mb-1">วัน/เดือน/ปีเกิด
+                            (หรือประมาณอายุ)</label>
+                        <input type="date" id="birthdate" name="birthdate"
+                            class="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-mhamee-primary focus:ring-1 focus:ring-mhamee-primary transition duration-150 bg-white">
+                    </div>
+
+                    <!-- Profile Picture (Placeholder) -->
+                    <div class="mb-4 text-center">
+                        <label class="block text-mhamee-text font-medium mb-2">รูปโปรไฟล์ (ไม่บังคับ)</label>
+                        <div
+                            class="w-24 h-24 mx-auto mb-2 bg-gray-200 rounded-full flex items-center justify-center border-4 border-mhamee-primary/50 text-gray-500">
+                            <i class="fas fa-camera text-2xl"></i>
+                        </div>
+                        <input type="file" id="petPhoto" name="petPhoto" accept="image/*" class="text-sm">
+                    </div>
+                </div>
+
+                <!-- Section 2: Physical Health -->
+                <div class="mb-8 p-4 bg-mhamee-primary/10 rounded-xl">
+                    <h2 class="text-xl font-bold text-mhamee-primary mb-3 border-b-2 border-mhamee-primary/50 pb-2">
+                        <i class="fas fa-weight-scale mr-2"></i> 2. สุขภาพและสรีระ
+                    </h2>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                        <!-- Weight -->
+                        <div>
+                            <label for="weight" class="block text-mhamee-text font-medium mb-1">น้ำหนัก (kg)</label>
+                            <input type="number" step="0.1" id="weight" name="weight" placeholder="เช่น 5.2"
+                                class="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-mhamee-primary focus:ring-1 focus:ring-mhamee-primary transition duration-150">
+                        </div>
+                        <!-- Height -->
+                        <div>
+                            <label for="height" class="block text-mhamee-text font-medium mb-1">ส่วนสูง (cm) -
+                                วัดจากบ่าถึงพื้น</label>
+                            <input type="number" step="0.1" id="height" name="height" placeholder="เช่น 30"
+                                class="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-mhamee-primary focus:ring-1 focus:ring-mhamee-primary transition duration-150">
+                        </div>
+                    </div>
+
+                    <!-- Existing Health Conditions / Allergies -->
+                    <div class="mb-4">
+                        <label for="healthConditions"
+                            class="block text-mhamee-text font-medium mb-1">ประวัติสุขภาพ/โรคประจำตัว/ภูมิแพ้
+                            (ถ้ามี)</label>
+                        <textarea id="healthConditions" name="healthConditions" rows="3"
+                            placeholder="เช่น แพ้อาหารทะเล มีปัญหาผิวหนัง"
+                            class="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-mhamee-primary focus:ring-1 focus:ring-mhamee-primary transition duration-150"></textarea>
+                    </div>
+                </div>
+
+                <!-- Section 3: Behavior and Unusual Symptoms -->
+                <div class="mb-8 p-4 bg-mhamee-accent/10 rounded-xl">
+                    <h2 class="text-xl font-bold text-mhamee-accent mb-3 border-b-2 border-mhamee-accent/50 pb-2">
+                        <i class="fas fa-paw mr-2"></i> 3. พฤติกรรมและอาการผิดปกติ
+                    </h2>
+
+                    <!-- Behavior -->
+                    <div class="mb-4">
+                        <label for="behavior"
+                            class="block text-mhamee-text font-medium mb-1">พฤติกรรมโดยทั่วไป/อารมณ์</label>
+                        <textarea id="behavior" name="behavior" rows="3"
+                            placeholder="เช่น ขี้เล่น เข้ากับคนง่าย ชอบกัดของ เล่นคนเดียวเก่ง"
+                            class="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-mhamee-primary focus:ring-1 focus:ring-mhamee-primary transition duration-150"></textarea>
+                    </div>
+
+                    <!-- Unusual Symptoms (Initial Observation) -->
+                    <div class="mb-4">
+                        <label for="unusualSymptoms"
+                            class="block text-mhamee-text font-medium mb-1">อาการที่ผิดปกติล่าสุด (ถ้ามี)</label>
+                        <textarea id="unusualSymptoms" name="unusualSymptoms" rows="3"
+                            placeholder="เช่น เบื่ออาหาร อาเจียนบ่อย ขี้ซึม หรือเพิ่งได้รับการรักษาล่าสุด"
+                            class="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-mhamee-primary focus:ring-1 focus:ring-mhamee-primary transition duration-150"></textarea>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="mt-6">
+                    <button type="submit"
+                        class="w-full py-4 bg-mhamee-primary text-white text-lg font-bold rounded-xl shadow-lg hover:bg-mhamee-primary/90 transition duration-300 transform hover:scale-[1.01] flex items-center justify-center">
+                        <i class="fas fa-heart mr-2 animate-pulse"></i> บันทึกข้อมูลน้องหมา
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</body>
+
+</html>
